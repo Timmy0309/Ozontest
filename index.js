@@ -58,8 +58,11 @@ checkboxHide.addEventListener('change', () => {
 });
 
 inputVal.addEventListener("input", () => {
+
+    const value = inputVal.value === "" ? 0 : inputVal.valueAsNumber;
+
     try {
-        el.setProgress(inputVal.valueAsNumber);
+        el.setProgress(value);
     } catch (e) {
         console.error(e);
         inputVal.value = el.progress;
