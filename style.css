@@ -1,0 +1,41 @@
+.round {
+    --angle: 90deg;
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: conic-gradient(
+        blue 0deg var(--angle),
+        lightgray var(--angle) 360deg
+    );
+    border-radius: 50%;
+}
+
+.round::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.round--hidden {
+    visibility: hidden;
+}
+
+.round--animated {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
