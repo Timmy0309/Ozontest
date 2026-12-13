@@ -1,25 +1,132 @@
+body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #111;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    flex: 1;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    cursor: pointer;
+}
+
+.control__checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.control__value {
+    box-sizing: border-box;
+    width: 40px;
+    height: 24px;
+    padding: 0 4px;
+    border: 1px solid #222;
+    border-radius: 12px;
+    background: white;
+    color: #222;
+    font: inherit;
+    text-align: center;
+    appearance: textfield;
+}
+
+.control__value::-webkit-inner-spin-button,
+.control__value::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.control__value:focus-visible {
+    outline: 2px solid #005bff;
+    outline-offset: 3px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #dfe7f1;
+    transition: background-color 0.2s;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+}
+
+.control__checkbox:checked + .switch {
+    background: #005bff;
+}
+
+.control__checkbox:checked + .switch::before {
+    transform: translateX(16px);
+}
+
+.control__checkbox:focus-visible + .switch {
+    outline: 2px solid #005bff;
+    outline-offset: 3px;
+}
+
 .round {
     --angle: 90deg;
     position: relative;
-    width: 100px;
-    height: 100px;
-    background: conic-gradient(
-        blue 0deg var(--angle),
-        lightgray var(--angle) 360deg
-    );
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
+    background: conic-gradient(
+        #005bff 0deg var(--angle),
+        #eaf0f4 var(--angle) 360deg
+    );
 }
 
 .round::after {
     content: "";
     position: absolute;
-    width: 70px;
-    height: 70px;
-    background: white;
+    inset: 10px;
     border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    background: #fff;
 }
 
 .round--hidden {
@@ -37,5 +144,12 @@
 
     100% {
         transform: rotate(360deg);
+    }
+}
+
+@media screen and (orientation: landscape) {
+    .container{
+        flex-direction: row;
+        gap: 80px;
     }
 }

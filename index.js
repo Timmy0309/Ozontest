@@ -1,15 +1,25 @@
 
 class Progress {
     constructor(progress, parent) {
+        if (!(parent instanceof HTMLElement)) {
+            throw new Error("переданый контейнер не HTML элемент");
+        }
+
+        this.validateProgress(progress);
+
         this.parent = parent;
         this.createEl();
         this.setProgress(progress);
     }
 
-    setProgress(progress) {
+    validateProgress(progress) {
         if (!Number.isFinite(progress) || progress < 0 || progress > 100) {
             throw new Error("Прогресс должен быть числом от 0 до 100");
         }
+    }
+
+    setProgress(progress) {
+        this.validateProgress(progress);
 
         this.element.style.setProperty("--angle", `${360 * progress / 100}deg`);
         this.progress = progress;
@@ -49,8 +59,9 @@ checkboxHide.addEventListener('change', () => {
 
 inputVal.addEventListener("input", () => {
     try {
-        el.setProgress(inputVal.valueAsNumber)
+        el.setProgress(inputVal.valueAsNumber);
     } catch (e) {
-        console.error(e)
+        console.error(e);
+        inputVal.value = el.progress;
     }
 })
